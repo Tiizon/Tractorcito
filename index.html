@@ -245,6 +245,8 @@ input[type=range]{accent-color:#c5182c}
 .hero .sync>*{display:inline-block;transform:skewX(12deg)}
 [data-theme=dark]{color-scheme:dark}
 @media(max-width:480px){.hero .sync{background:none;box-shadow:none;transform:none;padding:0}.hero .sync>*{transform:none}}
+.lcard .nodlr{color:var(--accent);font-weight:600;display:flex;align-items:center;gap:4px}
+.lcard .small svg{width:13px;height:13px;vertical-align:-2px}
 
 </style>
 </head>
@@ -302,6 +304,32 @@ const CONTACT_STATES = [['sin_contactar', 'Sin contactar'], ['contactado', 'Cont
 const PRIOS = [['max', 'Máxima'], ['alta', 'Alta'], ['secundaria', 'Secundaria'], ['alternativa', 'Alternativa']];
 
 /* Zonas prioritarias (coordenadas aproximadas del centro de cada municipio; editables). No son concesionarios concretos. */
+/* Localidades de la Comunidad de Madrid y alrededores: coordenadas APROXIMADAS del centro de cada localidad
+   (sirven para ordenar rutas y calcular distancias en línea recta; para la dirección exacta usad la ficha del concesionario). */
+const MUNIS = [
+  ['Madrid', 40.4168, -3.7038, []], ['Madrid - Av. Andalucía', 40.3830, -3.7060, ['av andalucia', 'avenida de andalucia']],
+  ['Villaverde', 40.347, -3.709, []], ['Leganés', 40.3272, -3.7635, ['ciudad del automovil', 'ciudad del automóvil']],
+  ['Getafe', 40.3057, -3.7329, []], ['Alcorcón', 40.3458, -3.8249, []], ['Móstoles', 40.3223, -3.8650, []],
+  ['Fuenlabrada', 40.2842, -3.7942, []], ['Parla', 40.2360, -3.7676, []], ['Pinto', 40.2436, -3.6993, []],
+  ['Valdemoro', 40.1908, -3.6788, []], ['Arroyomolinos', 40.2699, -3.9183, []], ['Humanes de Madrid', 40.2540, -3.8330, ['humanes']],
+  ['Griñón', 40.2150, -3.8520, ['grinon']], ['Navalcarnero', 40.2870, -4.0120, []], ['Villaviciosa de Odón', 40.3578, -3.9000, ['villaviciosa']],
+  ['Boadilla del Monte', 40.4056, -3.8777, ['boadilla']], ['Pozuelo de Alarcón', 40.4350, -3.8130, ['pozuelo']],
+  ['Majadahonda', 40.4736, -3.8719, []], ['Las Rozas', 40.4929, -3.8735, ['las rozas europolis']],
+  ['Alcobendas', 40.5475, -3.6419, []], ['San Sebastián de los Reyes', 40.5486, -3.6269, ['sanse']], ['Colmenar Viejo', 40.6592, -3.7677, []],
+  ['Algete', 40.5970, -3.4986, []], ['Coslada', 40.4238, -3.5613, []], ['San Fernando de Henares', 40.4250, -3.5320, ['san fernando']],
+  ['Rivas-Vaciamadrid', 40.3260, -3.5180, ['rivas']], ['Torrejón de Ardoz', 40.4600, -3.4790, ['torrejon']],
+  ['Alcalá de Henares', 40.4818, -3.3643, ['alcala']], ['Loeches', 40.3680, -3.4220, []],
+  ['Ciempozuelos', 40.1580, -3.6180, []], ['Aranjuez', 40.0333, -3.6020, []], ['Seseña', 40.1100, -3.6970, ['sesena']],
+  ['Illescas', 40.1260, -3.8440, []], ['Villarrubia de Santiago', 39.9780, -3.4580, []],
+];
+const _tn = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/* Busca en un texto (sucursal, localidad, dirección) la localidad conocida de mayor coincidencia. */
+function townGeo(text) {
+  const t = ' ' + _tn(text) + ' '; if (t.trim() === '') return null; let best = null, bl = 0;
+  MUNIS.forEach(m => { [m[0]].concat(m[3]).forEach(k => { const kk = _tn(k); if (kk && t.includes(' ' + kk + ' ') && kk.length > bl) { best = m; bl = kk.length; } }); });
+  return best ? { name: best[0], lat: best[1], lng: best[2] } : null;
+}
+
 const ZONES = [
   ['Leganés / Ciudad del Automóvil', 40.327, -3.764], ['Villaverde', 40.347, -3.709], ['Getafe', 40.308, -3.733],
   ['Pinto', 40.243, -3.699], ['Valdemoro', 40.191, -3.679], ['Fuenlabrada', 40.284, -3.794],
@@ -1021,6 +1049,7 @@ function lcard(l, mode = 'cards') {
   <div class="info"><div class="row between"><div class="price">${l.price ? eur(l.price) : '—'}${inf.drop ? `<s>${eur(l.price + inf.drop)}</s>` : ''}</div><div class="aff" style="--p:${inf.sc.score}" title="Afinidad"><span>${inf.sc.score}</span></div></div>
   <div class="nm">${esc(lTitle(l))}</div><div class="muted small">${esc([l.trim, l.engine].filter(Boolean).join(' · '))}</div>
   <div class="meta"><span>${ic('cal')}${l.year || '—'}</span><span>${ic('gauge')}${num(l.km)} km</span><span>${ic('fuel')}${esc(L.FUEL_LABEL[l.fuel] || l.fuel || '—')}</span><span>${ic('gear')}${GB[l.gearbox] || '—'}</span>${inf.dist != null ? `<span>${ic('pin')}${Math.round(inf.dist)} km</span>` : ''}</div>
+  <div class="small ${l.dealerName ? 'muted' : 'nodlr'}">${ic('pin')} ${l.dealerName ? esc(l.dealerName) + (l.location && l.location !== l.dealerName && !l.dealerName.includes(l.location) ? ' · ' + esc(l.location) : '') : 'Concesionario sin asignar'}</div>
   ${(fb.mine || fb.other) ? `<div class="small muted">${fb.both ? '♥ Favorito de ambos' : fb.mine ? '♥ Tu favorito' : `♥ Favorito de ${esc(userName(otherUid()))}`}</div>` : ''}</div></a>`;
 }
 A.fav = (d, el, ev) => {
@@ -1062,7 +1091,7 @@ A['fil-new'] = () => setFil({ onlyNew: true, onlyDrops: false });
 A['fil-drops'] = () => setFil({ onlyDrops: true, onlyNew: false });
 
 /* ---------- ANUNCIOS ---------- */
-const FIL_DEF = { q: '', models: [], auto: false, cap: false, onlyNew: false, onlyDrops: false, sort: 'afinidad', view: 'cards', src: '', avail: '', fuel: '', kmMax: '', cvMin: '', priceMin: '', priceMax: '', dealer: '', showOff: true };
+const FIL_DEF = { q: '', models: [], auto: false, cap: false, onlyNew: false, onlyDrops: false, sort: 'afinidad', view: 'cards', src: '', avail: '', fuel: '', kmMax: '', cvMin: '', priceMin: '', priceMax: '', dealer: '', nodealer: false, showOff: true };
 const getFil = () => Object.assign({}, FIL_DEF, LS.get('fil', {}));
 function setFil(p) { LS.set('fil', Object.assign(getFil(), p)); window.render(); }
 function filtered() {
@@ -1082,6 +1111,7 @@ function filtered() {
   if (f.priceMin) ls = ls.filter(l => l.price >= +f.priceMin);
   if (f.priceMax) ls = ls.filter(l => !l.price || l.price <= +f.priceMax);
   if (f.dealer) ls = ls.filter(l => l.dealerId === f.dealer || l.dealerName === f.dealer);
+  if (f.nodealer) ls = ls.filter(l => !l.dealerName);
   if (!f.showOff) ls = ls.filter(l => l.availability !== 'no_disponible');
   const key = { afinidad: l => -lInfo(l).sc.score, precio: l => l.price || 1e9, precio_d: l => -(l.price || 0), km: l => l.km == null ? 1e9 : l.km, anio: l => -(l.year || 0), dist: l => lInfo(l).dist == null ? 1e9 : lInfo(l).dist, reciente: l => -new Date(l.addedAt || 0) }[f.sort] || (l => 0);
   return ls.sort((a, b) => key(a) - key(b));
@@ -1090,12 +1120,12 @@ VIEWS.anuncios = () => {
   const f = getFil(); const ls = filtered(); const total = allListings().filter(l => !isDisc(l)).length;
   const mchips = list('models').sort((a, b) => ['max', 'alta', 'secundaria', 'alternativa'].indexOf(a.prio) - ['max', 'alta', 'secundaria', 'alternativa'].indexOf(b.prio));
   const dups = L.findDuplicates(allListings()).length;
-  const nf = ['q', 'src', 'avail', 'fuel', 'kmMax', 'cvMin', 'priceMin', 'priceMax', 'dealer'].filter(k => f[k]).length + (f.models.length ? 1 : 0) + (f.auto ? 1 : 0) + (f.cap ? 1 : 0) + (f.onlyNew ? 1 : 0) + (f.onlyDrops ? 1 : 0);
+  const nf = ['q', 'src', 'avail', 'fuel', 'kmMax', 'cvMin', 'priceMin', 'priceMax', 'dealer'].filter(k => f[k]).length + (f.models.length ? 1 : 0) + (f.auto ? 1 : 0) + (f.cap ? 1 : 0) + (f.onlyNew ? 1 : 0) + (f.onlyDrops ? 1 : 0) + (f.nodealer ? 1 : 0);
   const cards = ls.length ? (f.view === 'grid' ? `<div class="view-grid">${ls.map(l => lcard(l, 'grid')).join('')}</div>` : `<div class="${f.view === 'cards' ? 'lgrid' : ''}">${ls.map(l => lcard(l, f.view)).join('')}</div>`) : `<div class="empty">${total ? 'Ningún anuncio coincide con los filtros.' : 'Aún no hay anuncios. Abre uno en Coches.net (u otra web), copia su texto y pulsa «Pegar anuncio de otra web».'}</div>`;
   return hero('mid', 'Anuncios', 'Coches seleccionados para vuestro próximo coche') + `<div class="sheetbg"><main>
   <div class="srch"><span>${ic('search')}</span><input type="search" id="aq" value="${esc(f.q)}" placeholder="Buscar marca, modelo, versión…" data-i="fil-q"></div>
   <div class="chips" style="margin-top:10px">${mchips.map(m => { const k = L.norm(m.brand + ' ' + m.model); return `<span class="chip ${f.models.includes(k) ? 'on' : ''}" data-a="fil-model" data-k="${esc(k)}">${esc(m.brand + ' ' + m.model)}</span>`; }).join('')}</div>
-  <div class="chips"><span class="chip ${f.auto ? 'on' : ''}" data-a="fil-tog" data-k="auto">Automático</span><span class="chip ${f.cap ? 'on' : ''}" data-a="fil-tog" data-k="cap">&lt; ${num(crit().budgetMax)} €</span><span class="chip ${f.onlyNew ? 'on' : ''}" data-a="fil-tog" data-k="onlyNew">Solo novedades</span><span class="chip ${f.onlyDrops ? 'on' : ''}" data-a="fil-tog" data-k="onlyDrops">Bajadas de precio</span><span class="chip" data-a="fil-sheet">${ic('filter')}Filtros${nf ? ` (${nf})` : ''}</span>${nf ? '<span class="chip" data-a="fil-clear">Limpiar</span>' : ''}</div>
+  <div class="chips"><span class="chip ${f.auto ? 'on' : ''}" data-a="fil-tog" data-k="auto">Automático</span><span class="chip ${f.cap ? 'on' : ''}" data-a="fil-tog" data-k="cap">&lt; ${num(crit().budgetMax)} €</span><span class="chip ${f.onlyNew ? 'on' : ''}" data-a="fil-tog" data-k="onlyNew">Solo novedades</span><span class="chip ${f.onlyDrops ? 'on' : ''}" data-a="fil-tog" data-k="onlyDrops">Bajadas de precio</span><span class="chip ${f.nodealer ? 'on' : ''}" data-a="fil-tog" data-k="nodealer">Sin concesionario</span><span class="chip" data-a="fil-sheet">${ic('filter')}Filtros${nf ? ` (${nf})` : ''}</span>${nf ? '<span class="chip" data-a="fil-clear">Limpiar</span>' : ''}</div>
   <div class="row between wrap" style="margin:6px 0 10px"><span class="muted small">${ls.length} de ${total} anuncios</span><div class="row"><select data-c="fil-sort" style="width:auto;min-height:36px;padding:6px 10px">${[['afinidad', 'Mejor afinidad'], ['precio', 'Precio ↑'], ['precio_d', 'Precio ↓'], ['km', 'Menos km'], ['anio', 'Más nuevo'], ['dist', 'Más cerca'], ['reciente', 'Recientes']].map(o => `<option value="${o[0]}" ${f.sort === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>
   ${['cards', 'list', 'grid'].map(v => `<button class="btn s ${f.view === v ? 'p' : ''}" data-a="fil-view" data-v="${v}" aria-label="${v}">${ic(v === 'grid' ? 'grid' : v === 'list' ? 'list' : 'car')}</button>`).join('')}</div></div>
   ${dups ? `<div class="banner info" style="margin-bottom:10px">${ic('info')}<div>Hay <b>${dups}</b> posible${dups > 1 ? 's' : ''} duplicado${dups > 1 ? 's' : ''}. <a href="#" data-a="dups">Revisar</a></div></div>` : ''}
@@ -1151,6 +1181,12 @@ VIEWS.anuncio = r => {
   ${l.note ? `<div class="card" style="margin:0 0 10px;padding:10px 12px"><span class="small muted">Aviso del anuncio</span><div class="small">${esc(l.note)}</div></div>` : ''}
   <div class="stats"><div class="stat">${ic('cal')}<b>${l.year || '—'}</b>Año</div><div class="stat">${ic('gauge')}<b>${num(l.cv)} CV</b>Potencia</div><div class="stat">${ic('gauge')}<b>${num(l.km)} km</b>Km</div><div class="stat">${ic('fuel')}<b>${esc(L.FUEL_LABEL[l.fuel] || '—')}</b>Combustible</div><div class="stat">${ic('gear')}<b>${GB[l.gearbox] || '—'}</b>Cambio</div><div class="stat">${ic('leaf')}<b>${esc(l.label || '—')}</b>Etiqueta</div></div>
   <div class="card" style="margin-top:14px"><div class="row between"><div class="grow"><h3>¿Por qué este coche?</h3>${inf.sc.reasons.map(x => `<div class="reason ${x.ok ? 'ok' : 'no'}">${ic(x.ok ? 'check' : 'info')}<span>${esc(x.text)}</span></div>`).join('')}</div><div style="text-align:center"><div class="small b">Afinidad</div><div class="aff big" style="--p:${inf.sc.score}"><span>${inf.sc.score}%</span></div></div></div><p class="small muted">Puntuación orientativa calculada con vuestros criterios (editables en Ajustes).</p></div>
+  <div class="card"><h3>Concesionario y localidad</h3>
+  <p class="small muted" style="margin:0 0 8px">${l.dealerName ? 'Cambia el concesionario o la localidad si no son correctos.' : 'Este anuncio no indica el vendedor. Míralo en el anuncio original y apúntalo aquí para que cuente en las rutas.'}</p>
+  <div class="grid g2"><label class="f">Concesionario<input id="qd_dealer" list="dl_qd_dealer" value="${esc(l.dealerName || '')}" placeholder="Nombre del concesionario"></label><label class="f">Localidad<input id="qd_town" list="dl_qd_town" value="${esc(l.location || '')}" placeholder="Getafe, Leganés…"></label></div>
+  <datalist id="dl_qd_dealer">${list('dealers').map(x => `<option value="${esc(x.name)}">`).join('')}</datalist><datalist id="dl_qd_town">${MUNIS.map(m => `<option value="${esc(m[0])}">`).join('')}</datalist>
+  <button class="btn p block" data-a="lst-dealer" data-id="${esc(l.id)}" style="margin-top:10px">Guardar concesionario y localidad</button>
+  <p class="small muted" style="margin:8px 0 0">La localidad ubica el concesionario de forma aproximada (centro de la localidad); la dirección exacta se añade en su ficha.</p></div>
   <div class="card"><h3>Datos del anuncio</h3><div class="kv">
   <div><span>Concesionario</span>${esc(l.dealerName || '—')}${d ? ` <a href="#/concesionarios" class="small">ficha</a>` : ''}</div><div><span>Ubicación del vehículo</span>${esc(l.location || '—')}</div>
   <div><span>Distancia (línea recta)</span>${inf.dist != null ? `≈ ${Math.round(inf.dist)} km` : '—'}</div><div><span>Fuente</span>${esc(SRC(l.source))}</div>
@@ -1219,8 +1255,10 @@ function normalizeListing(r) {
 }
 function ensureDealer(l) {
   if (!l.dealerName) return null;
+  const g = townGeo([l.location, l.dealerName].join(' '));
   let d = list('dealers').find(x => L.norm(x.name) === L.norm(l.dealerName));
-  if (!d) { const z = ZONES.find(z => L.norm(l.location || '').includes(L.norm(z[0].split('/')[0].trim()))); d = put('dealers', { id: uidGen('dlr'), name: l.dealerName, zone: z ? z[0] : '', address: '', phone: '', web: '', hours: '', opens: '', closes: '', contact: 'sin_contactar', openDec26: '?', notes: '', lat: l.lat != null ? l.lat : (z ? z[1] : null), lng: l.lng != null ? l.lng : (z ? z[2] : null) }); }
+  if (!d) { d = put('dealers', { id: uidGen('dlr'), name: l.dealerName, zone: g ? g.name : '', address: '', phone: '', web: '', hours: '', opens: '', closes: '', contact: 'sin_contactar', openDec26: '?', notes: '', lat: l.lat != null ? l.lat : (g ? g.lat : null), lng: l.lng != null ? l.lng : (g ? g.lng : null) }); }
+  else if (d.lat == null && g) { d = put('dealers', Object.assign({}, d, { zone: d.zone || g.name, lat: g.lat, lng: g.lng })); }
   return d;
 }
 function saveListing(l, isNew, msg) {
@@ -1234,6 +1272,15 @@ function saveListing(l, isNew, msg) {
 }
 A['lst-new'] = (d) => lstForm(null, { url: d.url || '', source: d.url ? L.detectSource(d.url) : 'otro' });
 A['lst-edit'] = d => lstForm(S.col.listings[d.id]);
+A['lst-dealer'] = d => {
+  const l = S.col.listings[d.id]; if (!l) return;
+  const dn = v$('qd_dealer').trim(), tw = v$('qd_town').trim(); const g = townGeo(tw);
+  const nl = Object.assign({}, l, { dealerName: dn, location: tw || l.location });
+  if (!dn) { nl.dealerId = ''; }
+  const known = dn && list('dealers').find(x => L.norm(x.name) === L.norm(dn));
+  if (known && known.lat != null) { nl.lat = known.lat; nl.lng = known.lng; } else if (g) { nl.lat = g.lat; nl.lng = g.lng; }
+  saveListing(nl, false); toast(dn ? 'Concesionario guardado' : 'Concesionario quitado');
+};
 function lstForm(l, pre) {
   const x = l || Object.assign({ fuel: 'gasolina', gearbox: 'automatico', label: 'C', availability: 'disponible', stockType: '' }, pre || {});
   openSheet(`<h2>${l ? 'Editar' : 'Añadir'} anuncio</h2>${!l ? '<p class="small muted">Rellena lo que sepas: se guardan los datos que introduzcas tú. Un enlace por sí solo no permite leer el anuncio automáticamente.</p>' : ''}
@@ -1496,6 +1543,7 @@ VIEWS.concesionarios = () => {
   const zones = [...new Set(ZONES.map(z => z[0]).concat(list('dealers').map(d => d.zone).filter(Boolean)))];
   return hero('mid', 'Concesionarios', 'Zona sur y suroeste de Madrid') + `<div class="sheetbg"><main>
   <div class="banner info">${ic('info')}<div>Directorio propio: se rellena al añadir anuncios o a mano. <b>Nada de lo que aparece aquí se ha inventado</b>: direcciones, teléfonos y horarios los introducís vosotros tras comprobarlos.</div></div>
+  ${(() => { const n = list('dealers').filter(d => d.lat == null && townGeo([d.name, d.zone, d.address].join(' '))).length; return n ? `<div class="banner warn" style="margin-top:10px">${ic('info')}<div><b>${n}</b> concesionario${n > 1 ? 's' : ''} sin coordenadas: no entra${n > 1 ? 'n' : ''} en las rutas. <a href="#" data-a="dlr-geo">Completar por localidad</a></div></div>` : ''; })()}
   <div class="chips" style="margin-top:10px"><span class="chip ${!zf ? 'on' : ''}" data-a="zone" data-z="">Todas</span>${zones.map(z => `<span class="chip ${zf === z ? 'on' : ''}" data-a="zone" data-z="${esc(z)}">${esc(z)}</span>`).join('')}</div>
   ${ds.length ? ds.map(d => { const ls = allListings().filter(l => l.dealerId === d.id); const fv = ls.filter(l => favBy(l).mine || favBy(l).other).length; const ct = CONTACT_STATES.find(c => c[0] === d.contact) || CONTACT_STATES[0];
     return `<div class="card" style="margin-top:12px"><div class="row between"><div><b style="font-size:17px">${esc(d.name)}</b><div class="muted small">${esc(d.zone || '')}${d.address ? ' · ' + esc(d.address) : ''}</div></div><span class="badge ${d.openDec26 === 'si' ? 'ok' : d.openDec26 === 'no' ? 'bad' : 'warn'}">26/12: ${d.openDec26 === 'si' ? 'abre' : d.openDec26 === 'no' ? 'cerrado' : 'sin confirmar'}</span></div>
@@ -1520,6 +1568,7 @@ A['dlr-save'] = () => {
   put('dealers', Object.assign({}, prev, { id, name, zone: v$('df_zone'), address: v$('df_addr'), phone: v$('df_phone'), web: v$('df_web'), hours: v$('df_hours'), maps: v$('df_maps'), opens: v$('df_opens'), closes: v$('df_closes'), lat: n$('df_lat') != null ? n$('df_lat') : (prev.lat != null ? prev.lat : (z ? z[1] : null)), lng: n$('df_lng') != null ? n$('df_lng') : (prev.lng != null ? prev.lng : (z ? z[2] : null)), contact: v$('df_contact'), openDec26: v$('df_open'), notes: v$('df_notes') }));
   closeSheet(); toast('Guardado');
 };
+A['dlr-geo'] = (d, el, ev) => { if (ev) ev.preventDefault(); let n = 0; list('dealers').filter(x => x.lat == null).forEach(x => { const g = townGeo([x.name, x.zone, x.address].join(' ')); if (g) { put('dealers', Object.assign({}, x, { zone: x.zone || g.name, lat: g.lat, lng: g.lng })); n++; } }); toast(n + ' concesionario(s) ubicados por localidad'); };
 A['dlr-del'] = d => { if (confirm('¿Eliminar el concesionario? Los anuncios se conservan.')) { del('dealers', d.id); closeSheet(); } };
 
 /* ---------- RUTA ---------- */
