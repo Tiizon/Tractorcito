@@ -14,10 +14,10 @@
 <link rel="icon" href="icon-192.png">
 <title>Operación Tractorcito</title>
 <style>
-:root{--navy:#081a30;--navy2:#0d2a47;--teal:#0e9488;--teal2:#14b8a6;--mint:#2de3a6;--red:#e11d2e;
---bg:#eef3f6;--card:#fff;--text:#0b1f33;--muted:#5b6b7b;--line:#dbe4ea;--chip:#e8eff3;--accent:#0e9488;--accent-t:#fff;--ok:#0f9d6b;--warn:#c27a00;--bad:#d1334a;--shadow:0 6px 22px rgba(8,26,48,.10);
---r:18px;--nav-h:66px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
-[data-theme=dark]{--bg:#06121f;--card:#0d2234;--text:#e9f3f7;--muted:#93a8b6;--line:#1b3550;--chip:#14304a;--accent:#2de3a6;--accent-t:#04231b;--ok:#2de3a6;--warn:#f5b942;--bad:#ff6b81;--shadow:0 8px 26px rgba(0,0,0,.45)}
+:root{--navy:#0a1220;--navy2:#101c2e;--teal:#9c0f1f;--teal2:#e0293c;--mint:#2de3a6;--red:#d11a2d;
+--bg:#eceff3;--card:#fff;--text:#0b1626;--muted:#5d6b7a;--line:#d9dfe6;--chip:#e8ecf1;--accent:#b50f20;--accent-t:#fff;--ok:#0f9d6b;--warn:#b26a00;--bad:#c4263f;--shadow:0 8px 26px rgba(10,18,32,.12);
+--r:22px;--nav-h:66px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+[data-theme=dark]{--bg:#070e19;--card:#111b2b;--text:#eef2f7;--muted:#9aa9b9;--line:rgba(255,255,255,.16);--chip:rgba(255,255,255,.08);--accent:#ff4d5f;--accent-t:#fff;--ok:#2de3a6;--warn:#f5b942;--bad:#ff6b81;--shadow:0 12px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 14px);min-height:100vh}
@@ -30,7 +30,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .hidden{display:none!important}
 
 /* ---- cabecera / portada ---- */
-.hero{position:relative;color:#fff;background:linear-gradient(180deg,#071a2e 0%,#0b2a45 100%);padding:calc(14px + var(--safe-t)) 18px 0;overflow:hidden}
+.hero{position:relative;color:#fff;background:radial-gradient(520px 260px at 88% 0%,rgba(190,20,40,.30),transparent 70%),linear-gradient(180deg,#080f1b 0%,#0e1b2e 100%);padding:calc(14px + var(--safe-t)) 18px 0;overflow:hidden}
 .hero.has-img{padding-bottom:0}
 .hero .bg{position:absolute;inset:auto 0 0 0;height:62%;background-size:cover;background-position:center bottom;opacity:.95;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
 .hero .in{position:relative;z-index:1}
@@ -58,7 +58,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px;position:relative}
 /* ---- navegación ---- */
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);display:flex;justify-content:space-around;padding:8px 6px calc(8px + var(--safe-b));border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
 .bnav a{flex:1;color:#a9bdcb;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:6px 2px;border-radius:16px;max-width:92px}
-.bnav a.on{background:linear-gradient(180deg,#0f7f78,#0a5e60);color:#fff}
+.bnav a.on{background:linear-gradient(180deg,#c5182c,#80091a);color:#fff}
 .bnav svg.i{width:24px;height:24px}
 .side{display:none}
 .bnav-more{position:fixed;right:10px;bottom:calc(var(--nav-h) + var(--safe-b) + 14px);z-index:31;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow);min-width:210px}
@@ -69,7 +69,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px;position:relative}
  .bnav,.bnav-more{display:none}
  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:240px;background:linear-gradient(180deg,var(--navy),#0a2540);padding:20px 14px;gap:4px;color:#fff;z-index:20;overflow:auto}
  .side a{display:flex;gap:12px;align-items:center;color:#b9cddb;text-decoration:none;padding:11px 12px;border-radius:12px}
- .side a:hover{background:rgba(255,255,255,.07)}.side a.on{background:linear-gradient(90deg,#0f7f78,#0a5e60);color:#fff}
+ .side a:hover{background:rgba(255,255,255,.07)}.side a.on{background:linear-gradient(90deg,#c5182c,#80091a);color:#fff}
  .side .logo{font-size:19px;margin:14px 4px 18px}
  .grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g2d{grid-template-columns:repeat(2,1fr)}
 }
@@ -78,8 +78,8 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px;position:relative}
 
 /* ---- botones y formularios ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:none;color:var(--text)}
-.btn.p{background:linear-gradient(180deg,#0f9a8e,#0a6f6f);color:#fff;border:0;box-shadow:0 6px 16px rgba(14,148,136,.35)}
-[data-theme=dark] .btn.p{background:linear-gradient(180deg,#27d79d,#14a97c);color:#03241b}
+.btn.p{background:linear-gradient(180deg,#d01d31,#8a0b1b);color:#fff;border:0;box-shadow:0 8px 20px rgba(190,20,40,.38)}
+[data-theme=dark] .btn.p{background:linear-gradient(180deg,#d01d31,#8a0b1b);color:#fff}
 .btn.s{padding:7px 11px;min-height:36px;font-size:13.5px;border-radius:12px}
 .btn.danger{color:var(--bad)}.btn.block{width:100%}
 .btn.ghost{background:transparent}
@@ -161,7 +161,7 @@ td.best{background:color-mix(in srgb,var(--ok) 16%,transparent);font-weight:700}
 .sl{margin:12px 0}.sl .top{display:flex;justify-content:space-between;align-items:center;gap:10px}.sl .top b{font-size:15px}
 .sl input[type=number]{width:132px;text-align:right}
 input[type=range]{width:100%;accent-color:var(--accent);height:30px}
-.result{background:linear-gradient(135deg,#0b2d45,#0a4f55);color:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:center}
+.result{background:linear-gradient(135deg,#101a2a,#3b0b17);color:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:center}
 .result .big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.05}
 .result .rows div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px}.result .rows div:last-child{border:0}
 @media(max-width:420px){.result{grid-template-columns:1fr}}
@@ -187,6 +187,64 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .tri button{border:1px solid var(--line);background:var(--chip);border-radius:9px;padding:6px 9px;min-width:38px;cursor:pointer}.tri button.ok{background:var(--ok);color:#fff}.tri button.ko{background:var(--bad);color:#fff}.tri button.na{background:var(--muted);color:#fff}
 @media print{.bnav,.side,.sticky-act{display:none!important}body{padding:0}}
 .gallery .badge svg{width:14px;height:14px;object-fit:none}
+
+
+/* ================= TEMA ROJO (referencia: tarjetas de cristal claro sobre fondo oscuro) ================= */
+html,body{background:var(--bg)}
+[data-theme=dark] body{background:radial-gradient(700px 420px at 100% 0%,rgba(190,20,40,.16),transparent 62%),radial-gradient(600px 500px at -10% 40%,rgba(50,84,130,.22),transparent 65%),var(--bg);background-attachment:fixed}
+.sheetbg{background:var(--bg)}
+[data-theme=dark] .sheetbg{background:transparent}
+/* superficies de cristal claro: texto oscuro dentro, aunque el tema sea oscuro */
+[data-theme=dark] .card,[data-theme=dark] .lcard,[data-theme=dark] .tile,[data-theme=dark] .qa,[data-theme=dark] .sticky-act,[data-theme=dark] .bnav-more,[data-theme=dark] .stat,[data-theme=dark] .banner.info,[data-theme=dark] .cd div{
+ --card:#f3f5f9;--text:#0b1626;--muted:#5b6978;--line:#d6dde5;--chip:#e5eaf0;--accent:#b50f20;--accent-t:#fff;--ok:#0f9d6b;--warn:#b26a00;--bad:#c4263f;color:var(--text)}
+[data-theme=dark] .card,[data-theme=dark] .lcard,[data-theme=dark] .tile,[data-theme=dark] .qa,[data-theme=dark] .sticky-act,[data-theme=dark] .stat{
+ background:linear-gradient(180deg,rgba(250,251,253,.97),rgba(222,228,237,.95));border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 32px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.9)}
+[data-theme=dark] .bnav-more{background:linear-gradient(180deg,rgba(250,251,253,.98),rgba(226,232,240,.97))}
+[data-theme=dark] .stat b{color:#0b1626}
+.card,.lcard,.tile,.qa{border-radius:22px}
+.lcard{padding:10px}.lcard .ph{border-radius:16px}
+.lcard .heart{background:rgba(8,14,26,.55);backdrop-filter:blur(4px)}
+.price{color:var(--accent);letter-spacing:-.4px}
+[data-theme=dark] .lcard .nm{color:#0b1626}
+/* anillo de afinidad: rojo, fino */
+.aff{width:46px;height:46px;background:conic-gradient(var(--accent) calc(var(--p)*1%),color-mix(in srgb,var(--text) 14%,transparent) 0)}
+.aff span{width:38px;height:38px;color:var(--text)}
+.aff.big{width:92px;height:92px}.aff.big span{width:80px;height:80px}
+/* chips y filtros: cápsulas de cristal oscuro, activo en rojo */
+.chip{background:var(--chip);border:1px solid color-mix(in srgb,var(--text) 22%,transparent);color:var(--text)}
+[data-theme=dark] .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24);backdrop-filter:blur(6px)}
+.chip.on,.tabs button.on{background:linear-gradient(180deg,#c5182c,#7f0a19);color:#fff;border-color:rgba(255,255,255,.18);box-shadow:0 6px 16px rgba(180,16,36,.35)}
+.tabs{background:var(--chip)}
+[data-theme=dark] .tabs{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+/* buscador y campos */
+[data-theme=dark] input[type=text],[data-theme=dark] input[type=number],[data-theme=dark] input[type=search],[data-theme=dark] input[type=email],[data-theme=dark] input[type=password],[data-theme=dark] input[type=url],[data-theme=dark] input[type=time],[data-theme=dark] input[type=date],[data-theme=dark] input[type=datetime-local],[data-theme=dark] select,[data-theme=dark] textarea{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:var(--text)}
+[data-theme=dark] .card input,[data-theme=dark] .card select,[data-theme=dark] .card textarea,[data-theme=dark] .tile input,[data-theme=dark] .sticky-act input{background:#fff;border-color:#d0d8e1;color:#0b1626}
+[data-theme=dark] option{color:#0b1626;background:#fff}
+.hero .srch input{border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28)}
+[data-theme=dark] .btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:var(--text)}
+[data-theme=dark] .card .btn,[data-theme=dark] .lcard .btn,[data-theme=dark] .tile .btn,[data-theme=dark] .sticky-act .btn{background:#fff;border-color:#d0d8e1;color:#0b1626}
+[data-theme=dark] .btn.p,[data-theme=dark] .card .btn.p,[data-theme=dark] .sticky-act .btn.p{background:linear-gradient(180deg,#d01d31,#8a0b1b);color:#fff;border:0}
+[data-theme=dark] .btn.danger{color:var(--bad)}
+input:focus,select:focus,textarea:focus{border-color:#d01d31;box-shadow:0 0 0 3px rgba(208,29,49,.28)}
+input[type=range]{accent-color:#c5182c}
+/* navegación inferior: barra de cristal oscuro, activo en rojo con brillo */
+.bnav{background:rgba(8,14,26,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.10);border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.bnav a.on{border-radius:18px;box-shadow:0 8px 22px rgba(190,20,40,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.side{background:linear-gradient(180deg,#080f1b,#0e1829);border-right:1px solid rgba(255,255,255,.07)}
+/* hojas (modales) */
+[data-theme=dark] .sheet{background:#0b1423;border:1px solid rgba(255,255,255,.10)}
+.sheet-bg{background:rgba(2,6,12,.66);backdrop-filter:blur(3px)}
+.toast{background:rgba(8,14,26,.96);border:1px solid rgba(255,255,255,.12)}
+/* resultado de la calculadora */
+.result{border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+/* titulares sobre el fondo */
+[data-theme=dark] .sec-t{color:#fff}
+.logo .sw{background:linear-gradient(90deg,transparent,#c5182c 35%,#e0293c)}
+/* etiqueta roja inclinada de estado (sincronización) */
+.hero .sync{background:linear-gradient(180deg,#b0111f,#6f0814);border-radius:12px;padding:5px 11px;transform:skewX(-12deg);box-shadow:0 6px 16px rgba(160,14,30,.45);font-style:italic;font-weight:700}
+.hero .sync>*{display:inline-block;transform:skewX(12deg)}
+[data-theme=dark]{color-scheme:dark}
+@media(max-width:480px){.hero .sync{background:none;box-shadow:none;transform:none;padding:0}.hero .sync>*{transform:none}}
 
 </style>
 </head>
@@ -1338,9 +1396,9 @@ function calcResult(c) {
 }
 function calcResultsHtml(c) {
   const r = calcResult(c);
-  if (c.mode === 'cash') return `<div class="result"><div><div class="muted" style="color:#a8d3d6">Pago al contado</div><div class="big">${eur(c.cashPrice)}</div></div><div class="rows"><div><span>Precio de contado</span><b>${eur(c.cashPrice)}</b></div><div><span>Precio financiado</span><b>${eur(c.price)}</b></div><div><span>Ahorro frente a financiar</span><b>${eur(Math.max(0, calcResult(c).total - c.cashPrice))}</b></div></div></div><p class="small muted">Estimación orientativa; no es una oferta ni condiciones contractuales.</p>`;
+  if (c.mode === 'cash') return `<div class="result"><div><div class="muted" style="color:#e9bcc3">Pago al contado</div><div class="big">${eur(c.cashPrice)}</div></div><div class="rows"><div><span>Precio de contado</span><b>${eur(c.cashPrice)}</b></div><div><span>Precio financiado</span><b>${eur(c.price)}</b></div><div><span>Ahorro frente a financiar</span><b>${eur(Math.max(0, calcResult(c).total - c.cashPrice))}</b></div></div></div><p class="small muted">Estimación orientativa; no es una oferta ni condiciones contractuales.</p>`;
   const sch = r.schedule;
-  return `<div class="result"><div><div style="color:#a8d3d6">Cuota mensual</div><div class="big">${r.n ? r.cuota.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €' : '—'}</div><div class="small" style="color:#a8d3d6">${r.n} cuotas${r.balloon ? ' + cuota final ' + eur(r.balloon) : ''}</div></div>
+  return `<div class="result"><div><div style="color:#e9bcc3">Cuota mensual</div><div class="big">${r.n ? r.cuota.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €' : '—'}</div><div class="small" style="color:#e9bcc3">${r.n} cuotas${r.balloon ? ' + cuota final ' + eur(r.balloon) : ''}</div></div>
   <div class="rows"><div><span>Capital financiado</span><b>${eur(r.capital)}</b></div><div><span>Intereses totales</span><b>${eur(r.interest)}</b></div><div><span>Comisión de apertura</span><b>${eur(r.fee)}</b></div><div><span>Seguros y otros gastos</span><b>${eur(r.insTotal + r.other)}</b></div><div><span>Entrada</span><b>${eur(r.down)}</b></div><div><span>Precio final real</span><b>${eur(r.total)}</b></div><div><span>Diferencia vs contado (${eur(r.cashPrice)})</span><b>${r.diffVsCash >= 0 ? '+' : ''}${eur(r.diffVsCash)}</b></div><div><span>TAE calculada</span><b>${r.tae ? r.tae.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + ' %' : '—'}</b></div></div></div>
   <p class="small muted">Cálculo con sistema francés (cuota constante)${r.balloon ? ' y cuota final' : ''}. La TAE se calcula con tus datos (comisión y seguros vinculados incluidos); la TAE y las cuotas contractuales las fija la entidad. Es una <b>estimación</b>.</p>
   <details><summary>Tabla de amortización (${sch.length} meses)</summary><div class="tw" style="max-height:340px"><table><thead><tr><th>Mes</th><th class="num">Cuota</th><th class="num">Intereses</th><th class="num">Capital</th><th class="num">Pendiente</th></tr></thead><tbody>${sch.map(x => `<tr><td>${x.k}</td><td class="num">${x.cuota.toFixed(2)}</td><td class="num">${x.interes.toFixed(2)}</td><td class="num">${x.capital.toFixed(2)}</td><td class="num">${x.saldo.toFixed(2)}</td></tr>`).join('')}</tbody></table></div></details>`;
